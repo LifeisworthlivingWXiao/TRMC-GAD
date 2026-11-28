@@ -1,0 +1,2 @@
+# Keep source bytes stable for the frozen protocol SHA-256 pins.
+* -text

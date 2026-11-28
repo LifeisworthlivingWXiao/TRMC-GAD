@@ -1,0 +1,49 @@
+project: TRMC-GAD
+phase: mvp_v1.3
+seed: 42
+hardware:
+  device: cuda:0
+  amp_dtype: bfloat16
+  vram_target_gib: 6.3
+  ram_target_gib: 24
+  history_device: auto
+  history_gpu_node_limit: 100000
+  num_workers: 4
+data:
+  datasets: [wikipedia, mooc]
+  split_ratio: [0.70, 0.15, 0.15]
+  elliptic_split_steps: [34, 7, 8]
+  causal_block_rows: 256
+  batch_size: 256
+  num_neighbors: [15, 10]
+  same_timestamp_atomic: true
+model:
+  encoder: GraphSAGE
+  num_layers: 2
+  hidden_dim: 64
+  temporal_encoder: GRU
+  gru_layers: 1
+  history_windows: [2, 8]
+  history_min_obs: 2
+  history_alpha_short: 0.5
+  negative_queue_size: 1024
+  temperature: 0.2
+  reliability_eta: 0.7
+  fusion_beta: 1.0
+  fusion_gamma: 1.0
+  score_norm: robust_softplus
+  loss_weights: [1.0, 1.0, 1.0]
+  phase2_structure_refine: false
+  phase2_drift: false
+train:
+  optimizer: adamw
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  grad_accum_steps: 1
+  max_epochs: 50
+  early_stop_patience: 8
+  early_stop_metric: unlabeled_validation_loss
+  val_score_repeats: 4
+  test_score_repeats: 16
+  save_checkpoints: [best, last]
+  allow_test_gradient_update: false

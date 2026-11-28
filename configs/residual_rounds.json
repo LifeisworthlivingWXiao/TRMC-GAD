@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "epochs": 1,
+  "gate": "round5_gate",
+  "gate_note": "Absolute 18.5/19.8 GiB preflight retired in Round 5; every job runs in its own subprocess and is judged on the triad below.",
+  "process_peak_rss_gib": 4.5,
+  "delta_ram_gib": 4.0,
+  "available_ram_gib_floor": 2.5,
+  "cuda_budget_gib": 3.5,
+  "max_system_ram_gib": 20.0,
+  "weight": 0.25,
+  "negative_candidates": 2,
+  "bitcoin_auroc_floor": 0.6187,
+  "bitcoin_ap_reference": "M2_attribute_only",
+  "bootstrap_repeats": 1000,
+  "bootstrap_seed": 2026,
+  "deprecated_keys": {
+    "preflight_ram_gib": "removed: 18.5 GiB absolute threshold mis-killed workers (see failed_experiments F5-02)",
+    "worker_stop_ram_gib": "removed: replaced by process_peak_rss_gib / delta_ram_gib / available_ram_gib_floor"
+  }
+}

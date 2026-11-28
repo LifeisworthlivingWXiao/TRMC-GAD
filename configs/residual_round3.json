@@ -1,0 +1,7 @@
+{
+  "pair_encoder": "endpoint_messages",
+  "target_auc": {"uniform": 0.78, "source_matched": 0.75},
+  "dual_auroc_floor": 0.568,
+  "primary_metrics": "AUROC improvement with a positive lower 95% block-bootstrap bound in each of the two target cohorts",
+  "full_val_dual": "First in both 3-seed mean AUROC and AP against the same external comparators"
+}

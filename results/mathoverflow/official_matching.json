@@ -1,0 +1,401 @@
+{
+  "n0_sampled_nonself_anchors": 1602,
+  "n1_both_endpoints_seen": 1324,
+  "n2_extended_matches": 1300,
+  "n3_strict_dual_novel": 729,
+  "coverage": 0.8114856429463171,
+  "coverage_vs_seen": 0.9818731117824774,
+  "cohort_counts": {
+    "dual_matched": 1300,
+    "legacy_bins": 1300,
+    "source_matched": 1324,
+    "uniform": 1324
+  },
+  "matching_relaxation": {
+    "0": 1254,
+    "1": 35,
+    "2": 11,
+    "unmatched": 302
+  },
+  "primary_eligibility": true,
+  "destination_gap_on_same_anchors": {
+    "dual_matched": {
+      "pairs": 1300,
+      "real_days": 2.6909375,
+      "uniform_days": 704.7441840277778,
+      "matched_days": 2.7947106481481483,
+      "matched_real_median_ratio_60s_smoothing": 1.0385539889145456,
+      "p90_absolute_paired_log_ratio": 0.1760590501181825
+    },
+    "strict_dual_novel": {
+      "pairs": 729,
+      "real_days": 7.628854166666667,
+      "uniform_days": 658.6879976851852,
+      "matched_days": 7.540590277777778,
+      "matched_real_median_ratio_60s_smoothing": 0.9884313091916935,
+      "p90_absolute_paired_log_ratio": 0.13510974717815988
+    }
+  },
+  "covariate_balance": [
+    {
+      "cohort": "dual_matched",
+      "feature": "source_count",
+      "pairs": 1300,
+      "real_median": 402.0,
+      "candidate_median": 402.0,
+      "real_log1p_mean": 5.64404436391828,
+      "candidate_log1p_mean": 5.64404436391828,
+      "log1p_smd_candidate_minus_real": 0.0
+    },
+    {
+      "cohort": "dual_matched",
+      "feature": "destination_count",
+      "pairs": 1300,
+      "real_median": 141.5,
+      "candidate_median": 140.5,
+      "real_log1p_mean": 4.8828341216793385,
+      "candidate_log1p_mean": 4.762454082783408,
+      "log1p_smd_candidate_minus_real": -0.05509332897012614
+    },
+    {
+      "cohort": "dual_matched",
+      "feature": "source_gap_seconds",
+      "pairs": 1300,
+      "real_median": 169882.5,
+      "candidate_median": 169882.5,
+      "real_log1p_mean": 12.068409000477743,
+      "candidate_log1p_mean": 12.068409000477743,
+      "log1p_smd_candidate_minus_real": 0.0
+    },
+    {
+      "cohort": "dual_matched",
+      "feature": "destination_gap_seconds",
+      "pairs": 1300,
+      "real_median": 232497.0,
+      "candidate_median": 241463.0,
+      "real_log1p_mean": 12.490724713739452,
+      "candidate_log1p_mean": 12.503393076165297,
+      "log1p_smd_candidate_minus_real": 0.004792984013523954
+    },
+    {
+      "cohort": "legacy_bins",
+      "feature": "source_count",
+      "pairs": 1300,
+      "real_median": 402.0,
+      "candidate_median": 402.0,
+      "real_log1p_mean": 5.64404436391828,
+      "candidate_log1p_mean": 5.64404436391828,
+      "log1p_smd_candidate_minus_real": 0.0
+    },
+    {
+      "cohort": "legacy_bins",
+      "feature": "destination_count",
+      "pairs": 1300,
+      "real_median": 141.5,
+      "candidate_median": 140.5,
+      "real_log1p_mean": 4.8828341216793385,
+      "candidate_log1p_mean": 4.762268798090741,
+      "log1p_smd_candidate_minus_real": -0.05517767436336141
+    },
+    {
+      "cohort": "legacy_bins",
+      "feature": "source_gap_seconds",
+      "pairs": 1300,
+      "real_median": 169882.5,
+      "candidate_median": 169882.5,
+      "real_log1p_mean": 12.068409000477743,
+      "candidate_log1p_mean": 12.068409000477743,
+      "log1p_smd_candidate_minus_real": 0.0
+    },
+    {
+      "cohort": "legacy_bins",
+      "feature": "destination_gap_seconds",
+      "pairs": 1300,
+      "real_median": 232497.0,
+      "candidate_median": 241463.0,
+      "real_log1p_mean": 12.490724713739452,
+      "candidate_log1p_mean": 12.503662515367727,
+      "log1p_smd_candidate_minus_real": 0.004894638417817373
+    },
+    {
+      "cohort": "source_matched",
+      "feature": "source_count",
+      "pairs": 1324,
+      "real_median": 407.5,
+      "candidate_median": 407.5,
+      "real_log1p_mean": 5.6615586157388815,
+      "candidate_log1p_mean": 5.6615586157388815,
+      "log1p_smd_candidate_minus_real": 0.0
+    },
+    {
+      "cohort": "source_matched",
+      "feature": "destination_count",
+      "pairs": 1324,
+      "real_median": 142.0,
+      "candidate_median": 4.0,
+      "real_log1p_mean": 4.889614115023616,
+      "candidate_log1p_mean": 1.9244436148995734,
+      "log1p_smd_candidate_minus_real": -1.6315073649231833
+    },
+    {
+      "cohort": "source_matched",
+      "feature": "source_gap_seconds",
+      "pairs": 1324,
+      "real_median": 166208.5,
+      "candidate_median": 166208.5,
+      "real_log1p_mean": 12.035042171979843,
+      "candidate_log1p_mean": 12.035042171979843,
+      "log1p_smd_candidate_minus_real": 0.0
+    },
+    {
+      "cohort": "source_matched",
+      "feature": "destination_gap_seconds",
+      "pairs": 1324,
+      "real_median": 219476.0,
+      "candidate_median": 68298356.5,
+      "real_log1p_mean": 12.378399237017957,
+      "candidate_log1p_mean": 17.55372202225977,
+      "log1p_smd_candidate_minus_real": 2.3301073719994823
+    },
+    {
+      "cohort": "uniform",
+      "feature": "source_count",
+      "pairs": 1324,
+      "real_median": 407.5,
+      "candidate_median": 4.0,
+      "real_log1p_mean": 5.6615586157388815,
+      "candidate_log1p_mean": 2.001948293376382,
+      "log1p_smd_candidate_minus_real": -2.201009341261765
+    },
+    {
+      "cohort": "uniform",
+      "feature": "destination_count",
+      "pairs": 1324,
+      "real_median": 142.0,
+      "candidate_median": 4.0,
+      "real_log1p_mean": 4.889614115023616,
+      "candidate_log1p_mean": 2.0183248845038593,
+      "log1p_smd_candidate_minus_real": -1.5644293854879194
+    },
+    {
+      "cohort": "uniform",
+      "feature": "source_gap_seconds",
+      "pairs": 1324,
+      "real_median": 166208.5,
+      "candidate_median": 60400901.5,
+      "real_log1p_mean": 12.035042171979843,
+      "candidate_log1p_mean": 17.44782515732293,
+      "log1p_smd_candidate_minus_real": 2.7355330000762095
+    },
+    {
+      "cohort": "uniform",
+      "feature": "destination_gap_seconds",
+      "pairs": 1324,
+      "real_median": 219476.0,
+      "candidate_median": 60187151.5,
+      "real_log1p_mean": 12.378399237017957,
+      "candidate_log1p_mean": 17.429995946577723,
+      "log1p_smd_candidate_minus_real": 2.2630961419140667
+    },
+    {
+      "cohort": "strict_dual_novel",
+      "feature": "source_count",
+      "pairs": 729,
+      "real_median": 216.0,
+      "candidate_median": 216.0,
+      "real_log1p_mean": 5.284254024868396,
+      "candidate_log1p_mean": 5.284254024868396,
+      "log1p_smd_candidate_minus_real": 0.0
+    },
+    {
+      "cohort": "strict_dual_novel",
+      "feature": "destination_count",
+      "pairs": 729,
+      "real_median": 49.0,
+      "candidate_median": 52.0,
+      "real_log1p_mean": 4.098460950779856,
+      "candidate_log1p_mean": 4.030658091952288,
+      "log1p_smd_candidate_minus_real": -0.032252372803417396
+    },
+    {
+      "cohort": "strict_dual_novel",
+      "feature": "source_gap_seconds",
+      "pairs": 729,
+      "real_median": 295201.0,
+      "candidate_median": 295201.0,
+      "real_log1p_mean": 12.74102803593558,
+      "candidate_log1p_mean": 12.74102803593558,
+      "log1p_smd_candidate_minus_real": 0.0
+    },
+    {
+      "cohort": "strict_dual_novel",
+      "feature": "destination_gap_seconds",
+      "pairs": 729,
+      "real_median": 659133.0,
+      "candidate_median": 651507.0,
+      "real_log1p_mean": 13.271616020795182,
+      "candidate_log1p_mean": 13.279822105357727,
+      "log1p_smd_candidate_minus_real": 0.003097128132168412
+    },
+    {
+      "cohort": "legacy_strict_dual_novel",
+      "feature": "source_count",
+      "pairs": 729,
+      "real_median": 216.0,
+      "candidate_median": 216.0,
+      "real_log1p_mean": 5.284254024868396,
+      "candidate_log1p_mean": 5.284254024868396,
+      "log1p_smd_candidate_minus_real": 0.0
+    },
+    {
+      "cohort": "legacy_strict_dual_novel",
+      "feature": "destination_count",
+      "pairs": 729,
+      "real_median": 49.0,
+      "candidate_median": 52.0,
+      "real_log1p_mean": 4.098460950779856,
+      "candidate_log1p_mean": 4.031197727945168,
+      "log1p_smd_candidate_minus_real": -0.03199054469788929
+    },
+    {
+      "cohort": "legacy_strict_dual_novel",
+      "feature": "source_gap_seconds",
+      "pairs": 729,
+      "real_median": 295201.0,
+      "candidate_median": 295201.0,
+      "real_log1p_mean": 12.74102803593558,
+      "candidate_log1p_mean": 12.74102803593558,
+      "log1p_smd_candidate_minus_real": 0.0
+    },
+    {
+      "cohort": "legacy_strict_dual_novel",
+      "feature": "destination_gap_seconds",
+      "pairs": 729,
+      "real_median": 659133.0,
+      "candidate_median": 651507.0,
+      "real_log1p_mean": 13.271616020795182,
+      "candidate_log1p_mean": 13.279959602387594,
+      "log1p_smd_candidate_minus_real": 0.0031489772911226246
+    },
+    {
+      "cohort": "common_uniform",
+      "feature": "source_count",
+      "pairs": 1300,
+      "real_median": 402.0,
+      "candidate_median": 4.0,
+      "real_log1p_mean": 5.64404436391828,
+      "candidate_log1p_mean": 2.007066226306991,
+      "log1p_smd_candidate_minus_real": -2.1821975603970167
+    },
+    {
+      "cohort": "common_uniform",
+      "feature": "destination_count",
+      "pairs": 1300,
+      "real_median": 141.5,
+      "candidate_median": 4.0,
+      "real_log1p_mean": 4.8828341216793385,
+      "candidate_log1p_mean": 2.013590013326068,
+      "log1p_smd_candidate_minus_real": -1.5672565819777335
+    },
+    {
+      "cohort": "common_uniform",
+      "feature": "source_gap_seconds",
+      "pairs": 1300,
+      "real_median": 169882.5,
+      "candidate_median": 60103168.5,
+      "real_log1p_mean": 12.068409000477743,
+      "candidate_log1p_mean": 17.44170584945861,
+      "log1p_smd_candidate_minus_real": 2.7354089007587556
+    },
+    {
+      "cohort": "common_uniform",
+      "feature": "destination_gap_seconds",
+      "pairs": 1300,
+      "real_median": 232497.0,
+      "candidate_median": 60889897.5,
+      "real_log1p_mean": 12.490724713739452,
+      "candidate_log1p_mean": 17.43816007221245,
+      "log1p_smd_candidate_minus_real": 2.2881416676113266
+    },
+    {
+      "cohort": "common_source_matched",
+      "feature": "source_count",
+      "pairs": 1300,
+      "real_median": 402.0,
+      "candidate_median": 402.0,
+      "real_log1p_mean": 5.64404436391828,
+      "candidate_log1p_mean": 5.64404436391828,
+      "log1p_smd_candidate_minus_real": 0.0
+    },
+    {
+      "cohort": "common_source_matched",
+      "feature": "destination_count",
+      "pairs": 1300,
+      "real_median": 141.5,
+      "candidate_median": 4.0,
+      "real_log1p_mean": 4.8828341216793385,
+      "candidate_log1p_mean": 1.932251736499582,
+      "log1p_smd_candidate_minus_real": -1.623603264542421
+    },
+    {
+      "cohort": "common_source_matched",
+      "feature": "source_gap_seconds",
+      "pairs": 1300,
+      "real_median": 169882.5,
+      "candidate_median": 169882.5,
+      "real_log1p_mean": 12.068409000477743,
+      "candidate_log1p_mean": 12.068409000477743,
+      "log1p_smd_candidate_minus_real": 0.0
+    },
+    {
+      "cohort": "common_source_matched",
+      "feature": "destination_gap_seconds",
+      "pairs": 1300,
+      "real_median": 232497.0,
+      "candidate_median": 68405879.5,
+      "real_log1p_mean": 12.490724713739452,
+      "candidate_log1p_mean": 17.55222746754268,
+      "log1p_smd_candidate_minus_real": 2.350729793315399
+    },
+    {
+      "cohort": "common_dual_matched",
+      "feature": "source_count",
+      "pairs": 1300,
+      "real_median": 402.0,
+      "candidate_median": 402.0,
+      "real_log1p_mean": 5.64404436391828,
+      "candidate_log1p_mean": 5.64404436391828,
+      "log1p_smd_candidate_minus_real": 0.0
+    },
+    {
+      "cohort": "common_dual_matched",
+      "feature": "destination_count",
+      "pairs": 1300,
+      "real_median": 141.5,
+      "candidate_median": 140.5,
+      "real_log1p_mean": 4.8828341216793385,
+      "candidate_log1p_mean": 4.762454082783408,
+      "log1p_smd_candidate_minus_real": -0.05509332897012614
+    },
+    {
+      "cohort": "common_dual_matched",
+      "feature": "source_gap_seconds",
+      "pairs": 1300,
+      "real_median": 169882.5,
+      "candidate_median": 169882.5,
+      "real_log1p_mean": 12.068409000477743,
+      "candidate_log1p_mean": 12.068409000477743,
+      "log1p_smd_candidate_minus_real": 0.0
+    },
+    {
+      "cohort": "common_dual_matched",
+      "feature": "destination_gap_seconds",
+      "pairs": 1300,
+      "real_median": 232497.0,
+      "candidate_median": 241463.0,
+      "real_log1p_mean": 12.490724713739452,
+      "candidate_log1p_mean": 12.503393076165297,
+      "log1p_smd_candidate_minus_real": 0.004792984013523954
+    }
+  ]
+}

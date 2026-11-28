@@ -1,0 +1,8 @@
+{
+  "novel_anchor_pairs": 193,
+  "candidate_pair_seen_in_either_direction": 0,
+  "strict_dual_novel_pairs_under_existing_uci_bins": 193,
+  "fraction": 1.0,
+  "candidate_regeneration": false,
+  "test_access": false
+}

@@ -1,0 +1,20 @@
+{
+  "source_sha256": "cdc635fda76dab06ab02ca242563fa333bb83d096571342ef0326d85ff0c04da",
+  "uncompressed_sha256": "2bf52f784cdba69730f912633aa1414b381059406ded2c38bc37658ead5b0773",
+  "physical_rows": 506550,
+  "scope": "confirmatory",
+  "train_events": 358393,
+  "evaluation_events": 32048,
+  "confirmation_cutoff": 1436918400,
+  "block_rows": 256,
+  "matcher_sha256": "4e531847357ca3bb9eb3b1d6df23299447e3151eae3e73de30aaab8342843783",
+  "plan_sha256": "74fb8efba629168d82d7e41541ed0c363818aeacf298163f095eb8da64fa113b",
+  "event_identity": "official source digest and zero-based physical row ordinal",
+  "files_sha256": {
+    "staged/events.parquet": "be8427c5055ce21bd68c7fa439be577e5cfc45594c1ebd361cbef73ade1c5f60",
+    "staged/queries.parquet": "baa1bde04d9327037e7d99694f2ab0f9852301a57b58eec925797d3d794e5231",
+    "evaluator_private/matcher_receipt.json": "10a4dc3384c0470e4a07545bac35732e6e15e4f54a079c340d933ade5d2fa4ad",
+    "evaluator_private/query_keys.parquet": "6ce1feaa1c71f252cffd725708ce7c2f5216860595028408241ca78a790e0861",
+    "evaluator_private/sampled_anchors.parquet": "2377fc9d17398085231e5fd6f39715fb3221ed78ac697f887858665f90d82010"
+  }
+}

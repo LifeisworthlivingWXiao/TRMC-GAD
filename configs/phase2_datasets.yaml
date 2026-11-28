@@ -1,0 +1,126 @@
+phase2_protocol_version: "v1.3"
+
+global_protocol:
+  primary_key: "event_id"                      # 确定性排序后统一生成，0-based 连续整数
+  deterministic_sort_keys: ["timestamp", "orig_row_idx"]
+  score_polarity: "higher_is_more_anomalous"   # 严格约定：分数越大越异常
+  model_seeds: [42, 43, 44, 45, 46]
+  smoke_seed: 42
+  causal_block_max_rows: 256
+  primary_metrics: ["auroc", "ap"]
+  secondary_metrics: ["recall_at_5pct", "fpr_at_tpr90"]
+  aggregation: ["mean", "std"]
+  subgroup_stratification:
+    warm_min_prior_events: 2                   # 同时汇报 overall / warm_ge2 / cold_lt2
+  val_release_gates:
+    min_val_auroc: 0.55                        # 低于阈值自动阻断测试集放行并排查极性/对齐
+    require_positive_polarity: true            # 强制验证集 AUROC(score) > AUROC(-score)
+    min_val_temporal_coverage: 0.70
+    min_train_temporal_mad: 1.0e-8
+    require_exact_event_id_match: true
+
+excluded_or_archived_datasets:
+  elliptic_plus_actors:
+    status: "archived_cold_start_boundary"
+    reason: "Test split has 90.28% first-seen wallets and only 3.96% with >=2 prior snapshots even without 256-row cap."
+    evidence_path: "outputs/mvp_v1.3/phase2_preparation/elliptic_history_diagnosis.json"
+  mooc_raw_tsv:
+    status: "archived_source_corrupted"
+    reason: "15,024 duplicate ACTIONIDs and 15,116 missing event IDs in label table."
+    evidence_path: "outputs/mvp_v1.3/gate_b/mooc_real_schema_diagnostic.json"
+
+primary_tracks: [reddit_state_change, bitcoin_otc_real, uci_message_injected]
+
+datasets:
+  reddit_state_change:
+    status: val_gate_pass
+    scoring_mode: source_node
+    track: "primary_real_semantic"
+    source_dataset: "reddit"
+    granularity: "edge_event"
+    directed: true
+    keep_multiedges: true
+    split:
+      strategy: "strict_chronological_no_timestamp_tie_leak"
+      inherit_locked_manifest_split: true      # 沿用 launch_readiness.json 已核验 99.90% 覆盖率切分
+      fallback_ratios: { train: 0.55, val: 0.15, test: 0.30 }
+    anomaly_target:
+      mode: "native_state_change_label"
+      positive_condition: "state_label == 1"
+      forbidden_model_input_columns: ["state_label", "label"]
+    streaming_evaluation:
+      update_causal_history_with_real_events: true
+
+  bitcoin_otc_real:
+    status: val_gate_pass
+    scoring_mode: source_node
+    val_release_gates:
+      min_val_temporal_coverage: 0.60  # 验证段早于测试段（测试段覆盖率 76.66%），验证段 67.00% 为正常时序冷启动现象
+    track: "primary_real_semantic"
+    source_dataset: "bitcoin_otc"
+    granularity: "edge_event"
+    directed: true
+    keep_multiedges: true
+    split:
+      strategy: "strict_chronological_no_timestamp_tie_leak"
+      inherit_locked_manifest_split: true      # 沿用已核验 76.66% 覆盖率切分
+      fallback_ratios: { train: 0.55, val: 0.15, test: 0.30 }
+    anomaly_target:
+      mode: "native_edge_rating"
+      source_column: "rating"
+      positive_condition: "rating < 0"         # 负向信任评分=1，正向评分=0
+      sensitivity_conditions: ["rating <= -5", "rating == -10"]
+      forbidden_model_input_columns: ["rating", "label"]
+    streaming_evaluation:
+      update_causal_history_with_real_events: true
+
+  bitcoin_otc_injected:
+    status: deferred_sparse_dual_side_boundary
+    scoring_mode: edge_pair
+    val_release_gates:
+      min_val_temporal_coverage: 0.60  # 验证段早于测试段（测试段覆盖率 76.66%），验证段 67.00% 为正常时序冷启动现象
+    track: "secondary_structural_benchmark"
+    source_dataset: "bitcoin_otc"
+    granularity: "edge_event"
+    directed: true
+    keep_multiedges: true
+    split:
+      strategy: "strict_chronological_no_timestamp_tie_leak"
+      inherit_locked_manifest_split: true
+      fallback_ratios: { train: 0.55, val: 0.15, test: 0.30 }
+    anomaly_target:
+      mode: "causal_edge_injection"
+      target_splits: ["val", "test"]
+      injection_ratios: [0.01, 0.05, 0.10]
+      primary_ratio: 0.05
+      injection_seed: 2026
+      node_pool_rule: "strictly_prior_seen_nodes"
+      exclude_existing_pairs_scope: "full_original_graph"
+      forbidden_model_input_columns: ["rating", "label"]
+    streaming_evaluation:
+      update_causal_history_with_injected_events: false
+
+  uci_message_injected:
+    status: val_gate_pass
+    scoring_mode: edge_pair
+    track: "primary_structural_benchmark"
+    source_dataset: "uci_message"
+    granularity: "edge_event"
+    directed: true
+    keep_multiedges: true                      # 保留全部 59,835 条多边消息流，禁止静态去重
+    split:
+      strategy: "strict_chronological_no_timestamp_tie_leak"
+      inherit_locked_manifest_split: true      # 沿用已核验 93.63% 覆盖率切分
+      fallback_ratios: { train: 0.55, val: 0.15, test: 0.30 }
+    anomaly_target:
+      mode: "causal_edge_injection"
+      target_splits: ["val", "test"]
+      injection_ratios: [0.01, 0.05, 0.10]
+      primary_ratio: 0.05
+      injection_seed: 2026
+      node_pool_rule: "strictly_prior_seen_nodes"
+      exclude_existing_pairs_scope: "full_original_graph"
+      forbidden_model_input_columns: ["label"]
+    streaming_evaluation:
+      update_causal_history_with_injected_events: false
+

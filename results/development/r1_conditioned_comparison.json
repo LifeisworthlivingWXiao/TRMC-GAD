@@ -1,0 +1,79 @@
+{
+  "seed": 42,
+  "control": "same-seed single-switch retraining, not fixed-weight inference",
+  "score_count": 52190,
+  "max_abs_score_delta": 0.06421196460723877,
+  "exact_score_match": false,
+  "on_sha256": "fa64758d0576767d381d0e45f39c4e19925733a3cdbe3a9d8b24c554d266ba82",
+  "off_sha256": "ae5a7ca21a2923d9b1008ef353dadebc69a38249ef3de51cae47722e6a01c994",
+  "cohorts": {
+    "uniform": {
+      "on": {
+        "auroc": 0.9182186350354549,
+        "ap": 0.4089820404452127,
+        "rows": 9424,
+        "positives": 449,
+        "max_abs_error": 0.0
+      },
+      "off": {
+        "auroc": 0.9185119516598321,
+        "ap": 0.4095135499136818,
+        "rows": 9424,
+        "positives": 449,
+        "max_abs_error": 0.0
+      },
+      "max_abs_score_delta": 0.06045842170715332
+    },
+    "source_matched": {
+      "on": {
+        "auroc": 0.894701689300271,
+        "ap": 0.4253759931241018,
+        "rows": 9424,
+        "positives": 449,
+        "max_abs_error": 0.0
+      },
+      "off": {
+        "auroc": 0.8946336954296457,
+        "ap": 0.4242517947424813,
+        "rows": 9424,
+        "positives": 449,
+        "max_abs_error": 0.0
+      },
+      "max_abs_score_delta": 0.06045842170715332
+    },
+    "dual_matched": {
+      "on": {
+        "auroc": 0.7548442841980063,
+        "ap": 0.679350155236111,
+        "rows": 866,
+        "positives": 433,
+        "max_abs_error": 0.0
+      },
+      "off": {
+        "auroc": 0.7540175690307165,
+        "ap": 0.6781036052436014,
+        "rows": 866,
+        "positives": 433,
+        "max_abs_error": 0.0
+      },
+      "max_abs_score_delta": 0.0601038932800293
+    },
+    "dual_matched_novel": {
+      "on": {
+        "auroc": 0.5638406400171817,
+        "ap": 0.554291048300233,
+        "rows": 386,
+        "positives": 193,
+        "max_abs_error": 0.0
+      },
+      "off": {
+        "auroc": 0.5625654379983356,
+        "ap": 0.5532529358905988,
+        "rows": 386,
+        "positives": 193,
+        "max_abs_error": 0.0
+      },
+      "max_abs_score_delta": 0.0601038932800293
+    }
+  }
+}

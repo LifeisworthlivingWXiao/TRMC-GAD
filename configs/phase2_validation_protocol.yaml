@@ -1,0 +1,22 @@
+seed: 42
+causal_block_rows: 256
+score_direction: higher_is_more_anomalous
+event_fields: [event_id, user_id, item_id, timestamp]
+model_output: final_score
+evaluation_target: y_true
+datasets:
+  reddit:
+    target: post_interaction_source_user_state_change
+    label: published_binary_state
+    role: primary_candidate
+  bitcoin_otc:
+    target: source_issues_negative_trust_rating_at_event
+    label: rating_less_than_zero
+    role: separate_proxy_endpoint
+  uci_message:
+    target: source_sends_another_message_within_60_seconds
+    label: next_strictly_later_source_timestamp_within_60_seconds
+    censor: exclude_if_followup_window_crosses_split_end
+    role: separate_behavioral_proxy_endpoint
+  elliptic_pp_actors:
+    role: archived_cold_start_boundary

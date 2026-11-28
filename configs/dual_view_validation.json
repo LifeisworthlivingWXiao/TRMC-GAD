@@ -1,0 +1,1 @@
+{"seed":42,"epochs":1,"block_rows":256,"negative_candidates":2,"lambda_pair":0.25,"lambda_shift":0.25,"anchor":"frozen M4-Decoupled","control":"frozen M1","dev_split":"validation only"}

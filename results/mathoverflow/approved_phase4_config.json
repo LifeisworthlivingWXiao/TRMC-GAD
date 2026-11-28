@@ -1,0 +1,199 @@
+{
+  "proposed_only": true,
+  "phase4_test_released": false,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "block_max_rows": 256,
+  "epochs": 1,
+  "relation_optimizer": "AdamW",
+  "relation_learning_rate": 0.001,
+  "negative_candidates": 2,
+  "relation_negative_pool": "mixed",
+  "dropout": 0,
+  "models": {
+    "e00": {
+      "novel_beta": 0
+    },
+    "R1": {
+      "novel_beta": 8
+    },
+    "Pair-History-Only": {
+      "deterministic": true
+    },
+    "TADDY": {
+      "implementation": "causal_local"
+    },
+    "Uniform-Only": {
+      "novel_beta": 0,
+      "negative_pool": "uniform",
+      "match_training_controls_to": "e00"
+    },
+    "Matched-Only": {
+      "novel_beta": 0,
+      "negative_pool": "matched",
+      "match_training_controls_to": "e00"
+    },
+    "SimpleCount": {
+      "deterministic": true,
+      "implementation": "source_log_recency_minus_log_count"
+    }
+  },
+  "bootstrap": {
+    "replicates": 1000,
+    "seed": 2026,
+    "base_blocks_per_cluster": [
+      8,
+      16,
+      32
+    ],
+    "primary_blocks_per_cluster": 16,
+    "resample": "nonoverlapping chronological clusters of full stream atomic blocks, including empty endpoint clusters",
+    "pairing": "shared cluster draws across models and seeds, paired events remain in one atomic block",
+    "implementation": "src/utils/confirmatory_bootstrap.py"
+  },
+  "source_hashes": {
+    "scripts/phase2a_source.py": "28dc5b67eecf91282702158de485a2ab4d1cd0bf9def06d25edfcce31eb69953",
+    "scripts/run_mvp.py": "14f9f4836e959410d6240f353e77d397271f8b1bcb560c590a516d5a0eda64e0",
+    "src/models/dual_view.py": "ebd84216b6a4d6bb2e6c7ce5a0fe2921ddafcd0b718a9622b10e18470ca9e225",
+    "scripts/run_residual_rounds.py": "20bc7f6cd83236f14c4d48ad8fc94c8d6130ef6911c32511a6a0c5589ddd29a7",
+    "configs/residual_rounds.json": "6a23371817873b6e598a13b7010ad3fe1063e4360a4a1ea860dcf1d021bdc952",
+    "scripts/round5_pair_stats.py": "b1d47f2c61e826ebcb6acd63d9a39996bc9502be74e57607430a87c6ec4afe29",
+    "src/baselines/phase2_replay.py": "5c32eee8974836902423397ec0fca64e82b4cb77489c773357bb90734871d807",
+    "src/utils/metrics.py": "7bec6046b5a950c363cec8008092f89585446978ea8d9f8667704a4580fb3883",
+    "scripts/screen_phase4_mathoverflow.py": "5c8d58aa1ac6074b892dc673d2febed6e07b901a649d22018d9d0b5c419d5f0f",
+    "scripts/audit_phase4_mathoverflow_topology.py": "6db01ec0dc6a750e4b96de889396d72c378d050dadacdcafe4d6574a267bb4e8",
+    "src/utils/confirmatory_bootstrap.py": "1f39ded598759a58011e23d542551bdb40219e5b605b7bdd2387f772e78456ee",
+    "src/data/phase4_mathoverflow_matcher.py": "4e531847357ca3bb9eb3b1d6df23299447e3151eae3e73de30aaab8342843783",
+    "scripts/phase4_mathoverflow_dry_run.py": "b0f28e79afb4da3590ba15928036cf8cf389e55f0fe80ede72fb1d4d54d27cd8",
+    "src/data/base_temporal.py": "9da5ad8f7016dc107b0c212e8c1b3690509395b8e977bde72b5b7fb0fb2be41d",
+    "scripts/phase2_formal_evaluation.py": "890df0ba0374dfc29c2fc176dcc4f91ab37906d40faa009e937341eddd725609",
+    "scripts/causal_val_memory_gate.py": "76e38f51ae12a084e9cb7cd4ca762f863a8b6443d5001c2e2be63f3becd9212d"
+  },
+  "confirmatory_input_sha256": null,
+  "label_inventory_sha256": null,
+  "approval": null,
+  "revision": "round5b-phase4-preapproval-final-matcher",
+  "topology_audit": {
+    "source": "https://snap.stanford.edu/data/sx-mathoverflow.txt.gz",
+    "source_compressed_sha256": "cdc635fda76dab06ab02ca242563fa333bb83d096571342ef0326d85ff0c04da",
+    "proposed_window_start_utc_inclusive": "2015-07-15T00:00:00+00:00",
+    "proposed_window_end": "end of hashed official snapshot",
+    "eligible_nonself_event_inventory_before_anchor_filters": 32048,
+    "stable_event_key": [
+      "source snapshot SHA-256",
+      "original physical row ordinal"
+    ],
+    "stable_sort": [
+      "timestamp",
+      "original physical row ordinal"
+    ],
+    "self_loops": "excluded before splitting; no state update or candidate or evaluation entry",
+    "repeated_triples": "preserve distinct physical event IDs",
+    "sealed_confirmatory_queries_materialized": false
+  },
+  "primary_endpoint": {
+    "cohort": "Strict Dual-Novel under extended two-endpoint matching",
+    "metric": "paired seed-mean AP(R1) - AP(e00)",
+    "interval": "two-sided percentile 95% paired chronological cluster bootstrap",
+    "gap_bin_boundaries_seconds": [
+      60,
+      300,
+      1800,
+      7200,
+      86400,
+      604800,
+      2592000,
+      7776000,
+      15552000,
+      31536000
+    ],
+    "count_bin_boundaries": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "histories": "real committed edges only, strictly before atomic block start",
+    "both_pair_novel": "neither real pair nor replacement pair has prior edges in either direction",
+    "coverage_min_per_sampled_nonself_anchor": 0.5,
+    "minimum_strict_dual_novel_pairs": 200,
+    "anchor_fraction": 0.05,
+    "anchor_rng_seed": 2026,
+    "missing_eligibility_policy": "report infeasible and keep predeclared cohort/date; no switch or retuning",
+    "relaxation": [
+      {
+        "level": 0,
+        "max_absolute_count_bin_difference": 0,
+        "same_recency_bin": true,
+        "max_pairwise_recency_ratio_with_60_second_smoothing": 2.0
+      },
+      {
+        "level": 1,
+        "max_absolute_count_bin_difference": 1,
+        "same_recency_bin": true,
+        "max_pairwise_recency_ratio_with_60_second_smoothing": 2.0
+      },
+      {
+        "level": 2,
+        "max_absolute_count_bin_difference": 2,
+        "same_recency_bin": true,
+        "max_pairwise_recency_ratio_with_60_second_smoothing": 2.0
+      }
+    ],
+    "selection_within_first_admissible_level": "minimize absolute log recency ratio; break ties by numeric destination ID",
+    "relaxation_exhausted": "drop match and count the attempted anchor in coverage denominator",
+    "development_recency_gate": "Strict Dual-Novel matched-to-real smoothed median ratio in [0.8, 1.25]; report uniform on same anchors and p90 paired absolute log-gap error",
+    "anchor_policy": "one 5% sample of val nonself events without replacement, fixed seed; matched source fixed; both endpoints previously observed",
+    "paired_delta_ap_rationale": "Prioritize precision among high-ranked anomalies. AP is sensitive to the ordering of positives near the top; AUROC captures wider ranking behavior and is secondary.",
+    "both_direction_report_rule": "Report the preregistered estimate and 95% CI unchanged whether the interval is entirely positive, entirely negative, includes zero, or eligibility renders it unavailable. No switching endpoints, restarts or post-outcome retuning."
+  },
+  "secondary": [
+    "paired AUROC on the primary cohort",
+    "original gap bins capped at seven days",
+    "Uniform-Seen and Source-Matched",
+    "Uniform-Only and Matched-Only training controls",
+    "deterministic controls, TADDY adaptation, common-anchor sensitivity",
+    "Controlled original-gap secondary uses the same frozen selection, gap cap and relaxation as the extended bins; varies only gap boundaries."
+  ],
+  "final_generator_implementation_sha256": "4e531847357ca3bb9eb3b1d6df23299447e3151eae3e73de30aaab8342843783",
+  "remaining_release_controls": [
+    "wait for the researcher to reply exactly 批准 Phase 4 放行",
+    "bind the verified signoff card hash to the approval internally",
+    "confirmation query and label inventories remain absent until release"
+  ],
+  "stream": "MathOverflow",
+  "future_extension_only": [
+    "Bitcoin Alpha"
+  ],
+  "dry_run_development_input": {
+    "source": "https://snap.stanford.edu/data/sx-mathoverflow.txt.gz",
+    "physical_records": 100000,
+    "prefix_sha256": "28b1152b2f2245236045491dd03721ca24c3975e2cc82095e7574c24573fd9db",
+    "scope": "hash-verified first 100,000 physical records, max date strictly before 2015-07-15 UTC; not the complete chronological development stream",
+    "validation_partition": "last 20 percent after stable time sort and self-loop removal, atomic timestamp boundary",
+    "seed": 42
+  },
+  "preapproval_code_sha256": {
+    "src/data/phase4_mathoverflow_matcher.py": "4e531847357ca3bb9eb3b1d6df23299447e3151eae3e73de30aaab8342843783",
+    "scripts/phase4_mathoverflow_dry_run.py": "b0f28e79afb4da3590ba15928036cf8cf389e55f0fe80ede72fb1d4d54d27cd8",
+    "src/data/base_temporal.py": "9da5ad8f7016dc107b0c212e8c1b3690509395b8e977bde72b5b7fb0fb2be41d",
+    "src/utils/confirmatory_bootstrap.py": "1f39ded598759a58011e23d542551bdb40219e5b605b7bdd2387f772e78456ee",
+    "src/baselines/phase2_replay.py": "5c32eee8974836902423397ec0fca64e82b4cb77489c773357bb90734871d807",
+    "src/models/dual_view.py": "ebd84216b6a4d6bb2e6c7ce5a0fe2921ddafcd0b718a9622b10e18470ca9e225",
+    "scripts/phase2_formal_evaluation.py": "890df0ba0374dfc29c2fc176dcc4f91ab37906d40faa009e937341eddd725609",
+    "scripts/round5_pair_stats.py": "b1d47f2c61e826ebcb6acd63d9a39996bc9502be74e57607430a87c6ec4afe29",
+    "src/utils/metrics.py": "7bec6046b5a950c363cec8008092f89585446978ea8d9f8667704a4580fb3883",
+    "scripts/causal_val_memory_gate.py": "76e38f51ae12a084e9cb7cd4ca762f863a8b6443d5001c2e2be63f3becd9212d"
+  }
+}

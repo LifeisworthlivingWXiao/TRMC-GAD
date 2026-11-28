@@ -1,0 +1,17 @@
+# TRMC-GAD Phase-1 MVP locked candidate dependencies (Python 3.11, WSL2 Ubuntu 22.04/24.04)
+# Install PyTorch CUDA wheel first per official matrix (e.g., cu121/cu124 matching local NVIDIA driver):
+#   pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu121
+# Then install PyTorch Geometric matching PyTorch+CUDA version:
+#   pip install torch-geometric==2.6.1
+# Note: Do NOT overwrite existing thesis conda environments; create a fresh venv/conda env `trmc-gad`.
+
+numpy>=1.26.4,<2.3
+scipy>=1.13.0,<1.16
+pandas>=2.2.2,<2.3
+pyarrow>=16.1.0,<27.0
+scikit-learn>=1.5.1,<1.7
+PyYAML>=6.0.1,<7.0
+psutil>=6.0.0,<7.0
+tqdm>=4.66.4,<5.0
+pytest>=8.3.2,<9.0
+requests>=2.32.3,<3.0

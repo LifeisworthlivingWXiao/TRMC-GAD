@@ -1,0 +1,10 @@
+{
+  "rows": 243,
+  "max_abs_error": 0.0,
+  "independent_rank_formula_float_roundoff": 3.3306690738754696e-16,
+  "covariates_and_coverage_exact": true,
+  "query_inventory_reverified": true,
+  "positive_rate_reverified": true,
+  "scope": "confirmatory",
+  "atomic_blocks_in_evaluation_window": 126
+}
